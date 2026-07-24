@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GodGive2Thrift</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+/* Header */
+header{
+    background:#111;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+    position:sticky;
+    top:0;
+}
+
+header h1{
+    color:#fff;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#d4af37;
+}
+
+/* Hero */
+.hero{
+    height:80vh;
+    background:url("https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1400&q=80") center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    color:white;
+    text-align:center;
+}
+
+.hero h2{
+    font-size:60px;
+}
+
+.hero p{
+    margin:20px;
+    font-size:20px;
+}
+
+.hero button{
+    padding:15px 35px;
+    background:#d4af37;
+    border:none;
+    cursor:pointer;
+    font-size:16px;
+}
+
+/* Products */
+.products{
+    padding:60px;
+}
+
+.products h2{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.card img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.price{
+    color:#d4af37;
+    font-size:22px;
+    margin:10px 0;
+}
+
+.stock{
+    color:green;
+    margin-bottom:15px;
+}
+
+button.buy{
+    width:100%;
+    padding:12px;
+    background:#111;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button.buy:hover{
+    background:#333;
+}
+
+/* Footer */
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:30px;
+    margin-top:50px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+
+<h1>GodGive2Thrift</h1>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">Shop</a>
+<a href="#">New Arrivals</a>
+<a href="#">Contact</a>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<h2>Premium Thrift Collection</h2>
+
+<p>Affordable • Authentic • Vintage</p>
+
+<button onclick="alert('Welcome to GodGive2Thrift!')">
+Shop Now
+</button>
+
+</section>
+
+<section class="products">
+
+<h2>Featured Products</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=600&q=80">
+
+<div class="card-content">
+
+<h3>Carhartt Jacket</h3>
+
+<div class="price">₱1,500</div>
+
+<div class="stock">Only 2 Left</div>
+
+<button class="buy" onclick="buy('Carhartt Jacket',1500)">
+Add to Cart
+</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=600&q=80">
+
+<div class="card-content">
+
+<h3>Nike Hoodie</h3>
+
+<div class="price">₱800</div>
+
+<div class="stock">Only 3 Left</div>
+
+<button class="buy" onclick="buy('Nike Hoodie',800)">
+Add to Cart
+</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=600&q=80">
+
+<div class="card-content">
+
+<h3>Vintage T-Shirt</h3>
+
+<div class="price">₱600</div>
+
+<div class="stock">Only 5 Left</div>
+
+<button class="buy" onclick="buy('Vintage T-Shirt',600)">
+Add to Cart
+</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=600&q=80">
+
+<div class="card-content">
+
+<h3>Dickies Pants</h3>
+
+<div class="price">₱1,000</div>
+
+<div class="stock">Only 1 Left</div>
+
+<button class="buy" onclick="buy('Dickies Pants',1000)">
+Add to Cart
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<h3>GodGive2Thrift</h3>
+
+<p>GCash Accepted</p>
+
+<p>Facebook Messenger Available</p>
+
+<p>© 2026 GodGive2Thrift. All Rights Reserved.</p>
+
+</footer>
+
+<script>
+let total = 0;
+
+function buy(item, price){
+    total += price;
+    alert(item + " added to cart!\n\nTotal: ₱" + total);
+}
+</script>
+
+</body>
+</html>
