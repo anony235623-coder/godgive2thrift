@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop | GodGive2Thrift</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+/* Header */
+
+header{
+    background:#111;
+    color:white;
+    padding:20px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header h1{
+    color:#D4AF37;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+nav a:hover{
+    color:#D4AF37;
+}
+
+/* Search */
+
+.search-box{
+    width:90%;
+    max-width:600px;
+    margin:40px auto;
+}
+
+.search-box input{
+    width:100%;
+    padding:15px;
+    font-size:16px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+/* Products */
+
+.products{
+    width:90%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+    padding-bottom:50px;
+}
+
+.card{
+
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+
+}
+
+.card img{
+
+    width:100%;
+    height:300px;
+    object-fit:cover;
+
+}
+
+.content{
+
+    padding:20px;
+
+}
+
+.content h3{
+
+    margin-bottom:10px;
+
+}
+
+.price{
+
+    color:#D4AF37;
+    font-size:22px;
+    font-weight:bold;
+
+}
+
+.stock{
+
+    color:green;
+    margin:10px 0;
+
+}
+
+button{
+
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#111;
+    color:white;
+    cursor:pointer;
+    border-radius:5px;
+
+}
+
+button:hover{
+
+    background:#D4AF37;
+    color:black;
+
+}
+
+footer{
+
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:25px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>GodGive2Thrift</h1>
+
+<nav>
+
+<a href="index.html">Home</a>
+
+<a href="shop.html">Shop</a>
+
+<a href="cart.html">Cart</a>
+
+<a href="login.html">Login</a>
+
+</nav>
+
+</header>
+
+<div class="search-box">
+
+<input
+type="text"
+id="search"
+placeholder="Search products..."
+onkeyup="searchProducts()">
+
+</div>
+
+<section class="products" id="productList">
+
+<!-- Product 1 -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=600&q=80">
+
+<div class="content">
+
+<h3>Carhartt Jacket</h3>
+
+<p class="price">₱1500</p>
+
+<p class="stock">Only 2 Left</p>
+
+<button onclick="addToCart('Carhartt Jacket',1500)">
+Add to Cart
+</button>
+
+</div>
+
+</div>
+
+<!-- Product 2 -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=600&q=80">
+
+<div class="content">
+
+<h3>Nike Hoodie</h3>
+
+<p class="price">₱800</p>
+
+<p class="stock">Only 3 Left</p>
+
+<button onclick="addToCart('Nike Hoodie',800)">
+Add to Cart
+</button>
+
+</div>
+
+</div>
+
+<!-- Product 3 -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=600&q=80">
+
+<div class="content">
+
+<h3>Vintage T-Shirt</h3>
+
+<p class="price">₱600</p>
+
+<p class="stock">Only 5 Left</p>
+
+<button onclick="addToCart('Vintage T-Shirt',600)">
+Add to Cart
+</button>
+
+</div>
+
+</div>
+
+<!-- Product 4 -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=600&q=80">
+
+<div class="content">
+
+<h3>Dickies Pants</h3>
+
+<p class="price">₱1000</p>
+
+<p class="stock">Only 1 Left</p>
+
+<button onclick="addToCart('Dickies Pants',1000)">
+Add to Cart
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<h3>GodGive2Thrift</h3>
+
+<p>Premium Thrift Clothing</p>
+
+<p>GCash Accepted</p>
+
+</footer>
+
+<script src="js/script.js"></script>
+
+<script>
+
+function searchProducts(){
+
+    let input=document.getElementById("search").value.toLowerCase();
+
+    let cards=document.querySelectorAll(".card");
+
+    cards.forEach(card=>{
+
+        let name=card.querySelector("h3").innerText.toLowerCase();
+
+        if(name.includes(input)){
+
+            card.style.display="block";
+
+        }else{
+
+            card.style.display="none";
+
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
