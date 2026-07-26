@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | GodGive2Thrift</title>
+
+<link rel="stylesheet" href="/css/style.css">
+
+<style>
+
+body{
+    background:#f5f5f5;
+    font-family:Arial,sans-serif;
+}
+
+.container{
+    width:90%;
+    max-width:1000px;
+    margin:40px auto;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 5px 10px rgba(0,0,0,.15);
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+}
+
+button{
+    padding:12px 20px;
+    background:#111;
+    color:white;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+button:hover{
+    background:#D4AF37;
+    color:black;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:30px;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:center;
+}
+
+th{
+    background:#111;
+    color:white;
+}
+
+img{
+    width:80px;
+    border-radius:8px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Admin Dashboard</h2>
+
+<input type="text" id="name" placeholder="Product Name">
+
+<input type="number" id="price" placeholder="Price">
+
+<input type="number" id="stock" placeholder="Stock">
+
+<label>Product Image</label>
+
+<input
+type="file"
+id="imageFile"
+accept="image/*">
+
+<br><br>
+
+<img
+id="preview"
+src=""
+style="
+width:150px;
+display:none;
+border-radius:10px;
+border:1px solid #ccc;
+">
+
+<button onclick="addProduct()">
+Add Product
+</button>
+
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Image</th>
+<th>Name</th>
+<th>Price</th>
+<th>Stock</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="productTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script src="/js/admin.js"></script>
+
+</body>
+</html>

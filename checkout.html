@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | GodGive2Thrift</title>
+
+<link rel="stylesheet" href="/css/style.css">
+
+<style>
+
+.checkout-container{
+    width:90%;
+    max-width:1000px;
+    margin:40px auto;
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:30px;
+}
+
+.form-box,
+.summary-box{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 5px 10px rgba(0,0,0,.15);
+}
+
+.form-box input,
+.form-box textarea,
+.form-box select{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.summary-item{
+    display:flex;
+    justify-content:space-between;
+    margin:10px 0;
+}
+
+.place-btn{
+    width:100%;
+    padding:15px;
+    background:#111;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.place-btn:hover{
+    background:#D4AF37;
+    color:black;
+}
+
+.success{
+    display:none;
+    text-align:center;
+    padding:30px;
+}
+
+.success h2{
+    color:green;
+}
+
+.qr{
+    width:220px;
+    display:block;
+    margin:20px auto;
+    border:1px solid #ccc;
+    border-radius:10px;
+}
+
+@media(max-width:768px){
+
+.checkout-container{
+    grid-template-columns:1fr;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>GodGive2Thrift</h1>
+
+<nav>
+
+<a href="/">Home</a>
+
+<a href="/shop">Shop</a>
+
+<a href="/cart">Cart</a>
+
+</nav>
+
+</header>
+
+<div class="checkout-container">
+
+<div class="form-box">
+
+<h2>Customer Information</h2>
+
+<input
+type="text"
+id="fullname"
+placeholder="Full Name"
+required>
+
+<input
+type="email"
+id="email"
+placeholder="Email Address"
+required>
+
+<input
+type="text"
+id="phone"
+placeholder="Phone Number"
+required>
+
+<textarea
+id="address"
+rows="4"
+placeholder="Shipping Address"
+required></textarea>
+
+<h3>Payment Method</h3>
+
+<select id="payment">
+
+<option>GCash</option>
+
+</select>
+
+<p style="margin-top:15px;">
+Scan this GCash QR Code to pay:
+</p>
+
+<img
+class="qr"
+src="https://upload.wikimedia.org/wikipedia/commons/5/5e/QR_Code_Example.svg"
+alt="GCash QR">
+
+<button
+class="place-btn"
+onclick="placeOrder()"
+type="button">
+
+Place Order
+
+</button>
+
+</div>
+
+<div class="summary-box">
+
+<h2>Order Summary</h2>
+
+<div id="summaryItems"></div>
+
+<hr>
+
+<div class="summary-item">
+
+<strong>Subtotal</strong>
+
+<strong id="subtotal">₱0</strong>
+
+</div>
+
+<div class="summary-item">
+
+<strong>Shipping</strong>
+
+<strong>₱100</strong>
+
+</div>
+
+<hr>
+
+<div class="summary-item">
+
+<h3>Total</h3>
+
+<h3 id="grandTotal">₱100</h3>
+
+</div>
+
+</div>
+
+</div>
+
+<div
+class="success"
+id="successMessage">
+
+<h2>🎉 Order Placed Successfully!</h2>
+
+<p>Thank you for shopping at GodGive2Thrift.</p>
+
+<p>Your order will be processed after your GCash payment is verified.</p>
+
+<a href="/" class="place-btn" style="display:inline-block;width:auto;padding:15px 30px;text-decoration:none;">
+Return Home
+</a>
+
+</div>
+
+<script>
+
+function loadCart(){
+
+    try{
+
+        const stored = localStorage.getItem("cart");
+        const parsed = stored ? JSON.parse(stored) : [];
+        return Array.isArray(parsed) ? parsed : [];
+
+    }catch(error){
+
+        console.warn("Unable to read cart from storage:", error);
+        return [];
+
+    }
+
+}
+
+let cart = loadCart();
+
+let subtotal = 0;
+
+function loadSummary(){
+
+    cart = loadCart();
+
+    let summary = document.getElementById("summaryItems");
+
+    summary.innerHTML="";
+
+    subtotal=0;
+
+    if(cart.length===0){
+
+        summary.innerHTML="<p>Your cart is empty. Add products before checkout.</p>";
+        document.getElementById("subtotal").innerHTML="₱0";
+        document.getElementById("grandTotal").innerHTML="₱100";
+        document.querySelector(".place-btn").disabled = true;
+        return;
+
+    }
+
+    cart.forEach(item=>{
+
+        let total=Number(item.price || 0) * Number(item.quantity || 1);
+
+        subtotal+=total;
+
+        summary.innerHTML+=` 
+
+        <div class="summary-item">
+
+        <span>${item.name} x ${item.quantity || 1}</span>
+
+        <span>₱${total}</span>
+
+        </div>
+
+        `;
+
+    });
+
+    document.getElementById("subtotal").innerHTML="₱"+subtotal;
+    document.getElementById("grandTotal").innerHTML="₱"+(subtotal+100);
+    document.querySelector(".place-btn").disabled = false;
+
+}
+
+loadSummary();
+
+function placeOrder(){
+
+    cart = loadCart();
+    let fullname=document.getElementById("fullname").value;
+    let email=document.getElementById("email").value;
+    let phone=document.getElementById("phone").value;
+    let address=document.getElementById("address").value;
+
+    if(fullname=="" || email=="" || phone=="" || address==""){
+
+        alert("Please complete all customer information.");
+
+        return;
+
+    }
+
+    if(cart.length===0){
+
+        alert("Your cart is empty.");
+
+        return;
+
+    }
+
+    localStorage.removeItem("cart");
+    document.querySelector(".checkout-container").style.display="none";
+    document.getElementById("successMessage").style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>
