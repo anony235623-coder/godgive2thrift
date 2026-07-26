@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GodGive2Thrift</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <section style="padding:30px;text-align:center;">
+
+<input
+id="search"
+type="text"
+placeholder="Search products..."
+onkeyup="searchProducts()"
+style="
+width:60%;
+padding:15px;
+border-radius:10px;
+border:1px solid #ccc;
+font-size:16px;
+">
+
+</section>
+        
+        <div class="logo">
+            <h1>GodGive2Thrift</h1>
+        </div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/shop">Shop</a>
+            <a href="/cart">Cart</a>
+            <a href="/login" id="loginLink">Login</a>
+            <a href="/admin">Admin</a>
+        </nav>
+
+        <div class="header-icons">
+
+    <i class="fa-solid fa-magnifying-glass"></i>
+
+    <a href="/cart" style="color:white; text-decoration:none; position:relative;">
+
+        <i class="fa-solid fa-cart-shopping"></i>
+
+        <span id="cartCount"
+        style="
+        position:absolute;
+        top:-10px;
+        right:-12px;
+        background:red;
+        color:white;
+        border-radius:50%;
+        padding:2px 7px;
+        font-size:12px;
+        ">
+        0
+        </span>
+
+    </a>
+
+</div>
+    </header>
+
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Premium Thrift Collection</h2>
+            <p>Affordable • Authentic • Vintage Fashion</p>
+
+            <a href="/shop" class="btn">
+                Shop Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+
+        <h2>Categories</h2>
+
+        <div class="category-container">
+
+            <div class="category-card">Jackets</div>
+            <div class="category-card">Hoodies</div>
+            <div class="category-card">Shirts</div>
+            <div class="category-card">Pants</div>
+            <div class="category-card">Shoes</div>
+
+        </div>
+
+    </section>
+
+    <!-- Featured Products -->
+    <section class="products">
+
+        <h2>Featured Products</h2>
+
+        <div class="product-grid">
+
+            <div class="product-card">
+                <img src="Carhartt.jpg" alt="Carhartt Jacket">
+                <h3>Carhartt Jacket</h3>
+                <p>₱1,500</p>
+                <button onclick="addToCart('Carhartt Jacket',1500)">
+Add to Cart
+</button>
+            </div>
+
+            <div class="product-card">
+                <img src="Carhartt.jpg" alt="Nike Hoodie">
+                <h3>Nike Hoodie</h3>
+                <p>₱800</p>
+                <button onclick="addToCart('Nike Hoodie',800)">
+Add to Cart
+</button>
+            </div>
+
+            <div class="product-card">
+                <img src="Carhartt.jpg" alt="Vintage Shirt">
+                <h3>Vintage Shirt</h3>
+                <p>₱600</p>
+                <button onclick="addToCart('Vintage Shirt',600)">
+Add to Cart
+</button>
+            </div>
+
+            <div class="product-card">
+                <img src="Carhartt.jpg" alt="Dickies Pants">
+                <h3>Dickies Pants</h3>
+                <p>₱1,000</p>
+                <button onclick="addToCart('Dickies Pants',1000)">
+Add to Cart
+</button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why">
+
+        <h2>Why Shop With Us?</h2>
+
+        <div class="why-container">
+
+            <div>
+                <h3>✔ Authentic</h3>
+                <p>Carefully selected premium thrift items.</p>
+            </div>
+
+            <div>
+                <h3>✔ Affordable</h3>
+                <p>Quality fashion at budget-friendly prices.</p>
+            </div>
+
+            <div>
+                <h3>✔ Fast Shipping</h3>
+                <p>Quick delivery anywhere in the Philippines.</p>
+            </div>
+
+            <div>
+                <h3>✔ Secure GCash Payment</h3>
+                <p>Easy and secure checkout using GCash.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+
+        <h2>GodGive2Thrift</h2>
+
+        <p>Facebook | Instagram | TikTok</p>
+
+        <p>Email: support@godgive2thrift.com</p>
+
+        <p>© 2026 GodGive2Thrift. All Rights Reserved.</p>
+
+    </footer>
+
+    <script src="/js/script.js"></script>
+
+</body>
+</html>
